@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小账本</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>小账本</h1>
+      <p>个人记账 · 本地 · 无需登录</p>
+    </div>
+    <div class="today">今天 <span id="today-label"></span></div>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section class="card ai-card" id="ai-card">
+      <h2>一句话记账 <span class="badge">AI</span></h2>
+      <form id="ai-form" class="ai-form" autocomplete="off">
+        <input id="ai-text" maxlength="200" placeholder="例如：昨天午饭 25，坐地铁 4 块" aria-label="一句话记账">
+        <button type="submit" id="ai-submit">解析</button>
+      </form>
+      <p id="ai-hint" class="hint"></p>
+
+      <form id="confirm-form" class="confirm-form" autocomplete="off" hidden>
+        <p class="ai-raw">原句：<span id="confirm-raw"></span></p>
+        <div class="row">
+          <label>类型
+            <select id="confirm-type">
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+          </label>
+          <label>金额（元）
+            <input id="confirm-amount" inputmode="decimal" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>类别
+            <select id="confirm-category"></select>
+          </label>
+          <label>日期
+            <input id="confirm-date" type="date" required>
+          </label>
+        </div>
+        <label>备注
+          <input id="confirm-note" maxlength="30" placeholder="可选">
+        </label>
+        <div class="confirm-actions">
+          <button type="submit">确认入账</button>
+          <button type="button" id="confirm-cancel" class="ghost">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>记一笔</h2>
+        <form id="entry-form" autocomplete="off">
+          <div class="row">
+            <label>类型
+              <select id="entry-type">
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+              </select>
+            </label>
+            <label>金额（元）
+              <input id="amount" inputmode="decimal" placeholder="25" required>
+            </label>
+          </div>
+          <div class="row">
+            <label>类别
+              <select id="category"></select>
+            </label>
+            <label>日期
+              <input id="date" type="date" required>
+            </label>
+          </div>
+          <label>备注
+            <input id="note" maxlength="30" placeholder="可选，例如：午饭">
+          </label>
+          <button type="submit">保存这一笔</button>
+        </form>
+        <p class="hint">金额按整数分保存；AI 解析的结果也会进确认卡，确认前不会写入账本。</p>
+      </section>
+
+      <section class="card">
+        <h2>月度概览 <span id="summary-period" class="summary-period"></span></h2>
+        <div class="filters">
+          <label>月份
+            <input id="filter-month" type="month">
+          </label>
+          <button id="clear-month" type="button" class="ghost">全部时间</button>
+        </div>
+        <div class="totals">
+          <div class="total-item">
+            <span>收入</span>
+            <strong id="summary-income">0.00</strong>
+          </div>
+          <div class="total-item">
+            <span>支出</span>
+            <strong id="summary-expense">0.00</strong>
+          </div>
+          <div class="total-item">
+            <span>结余</span>
+            <strong id="summary-balance">0.00</strong>
+          </div>
+        </div>
+
+        <div class="budget-box">
+          <div class="budget-head">
+            <h3>月度预算</h3>
+            <div class="budget-form">
+              <input id="budget-input" inputmode="decimal" placeholder="例如 2000" aria-label="月度预算">
+              <button id="budget-save" type="button">保存</button>
+              <button id="budget-clear" type="button" class="ghost">清除</button>
+            </div>
+          </div>
+          <p id="budget-status" class="hint"></p>
+          <div class="progress"><div id="budget-bar"></div></div>
+        </div>
+
+        <h3>支出去向</h3>
+        <ul id="summary-categories" class="plain"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>账目</h2>
+      <div class="filters">
+        <label>类型
+          <select id="filter-type">
+            <option value="">全部类型</option>
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+        </label>
+        <label>类别
+          <select id="filter-category">
+            <option value="">全部类别</option>
+          </select>
+        </label>
+        <button id="clear-filters" type="button" class="ghost">清除筛选</button>
+      </div>
+      <div id="entries" class="entries"></div>
+    </section>
+  </main>
+</body>
+</html>
