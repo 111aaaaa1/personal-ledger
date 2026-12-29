@@ -12,7 +12,7 @@ pytest -q
 74 passed in 0.31s
 ```
 
-> 这是 AI 代跑的结果；提交前请本人再跑一次，并在 `docs/ai-log.md` 里确认。
+> AI 代跑后，本人已通过 `1-运行测试.bat` 复跑确认（74 passed）；页面已通过 `2-启动个人账本.bat` 打开，刷新正常。
 > 全部测试不联网；模型调用用 `create_app(llm_parse=...)` 注入假模型，HTTP 请求层用 monkeypatch 替换 `urlopen`。
 
 ## 验收标准 → 测试

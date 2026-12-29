@@ -1,4 +1,4 @@
-"""小账本的 Flask 入口：只负责 HTTP 进出，业务逻辑在 ledger.py。"""
+"""个人账本的 Flask 入口：只负责 HTTP 进出，业务逻辑在 ledger.py。"""
 from __future__ import annotations
 
 import os

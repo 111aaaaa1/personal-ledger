@@ -17,7 +17,7 @@ def test_index_page(client):
     response = client.get("/")
     assert response.status_code == 200
     html = response.get_data(as_text=True)
-    assert "小账本" in html
+    assert "个人账本" in html
     for element_id in [
         "ai-text",
         "confirm-form",

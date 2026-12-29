@@ -1,0 +1,5 @@
+远程仓库：https://github.com/111aaaaa1/personal-ledger
+分支：main
+内容：源代码、README.md、AGENTS.md、docs/spec.md、docs/ai-log.md、.env.example、tests/、演示 PPT、实践报告等。
+克隆：git clone https://github.com/111aaaaa1/personal-ledger.git
+说明：这是作业五项内容中的第 5 项；仓库当前为 Public。

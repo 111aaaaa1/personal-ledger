@@ -1,10 +1,23 @@
-# 小账本
+# 个人账本
 
 给大学生个人用的本地记账和月度预算工具。不用登录，数据只保存在本机；说一句话或填一个表单就能记一笔，月底看清钱花在哪、有没有超预算。
 
-![小账本界面示例](docs/screenshot.png)
+![个人账本界面示例](docs/screenshot.png)
 
 需求规格见 [docs/spec.md](docs/spec.md)。
+
+实践报告：[Word 版](docs/个人账本-实践报告-赵行健-2026303147.docx) / [PDF 版](docs/个人账本-实践报告-赵行健-2026303147.pdf)
+
+报告按评分标准重写：问题定义、可用性、验证、安全与审查、过程与诚信、加分项；可用性含 5 张界面截图；套用课程模板封面和字体；含 25 条参考资料、附录 A–E；不含答辩。
+
+演示 PPT：`docs/个人账本（用于演示和答辩）.pptx`；试用版入口：`demo_main.py`；压缩包说明：`docs/00-压缩包说明.docx`；远程仓库：<https://github.com/111aaaaa1/personal-ledger>。
+
+## 不想敲命令？直接双击
+
+- `1-运行测试.bat`：运行 74 个测试。
+- `2-启动个人账本.bat`：启动本机网页，浏览器打开 <http://127.0.0.1:5000>。
+
+仅 Windows；需要本机 Python。启动后的黑窗口不要关。
 
 ## 现在能做什么
 
@@ -105,11 +118,15 @@ personal-ledger/
 │   ├── spec.md
 │   ├── ai-log.md
 │   ├── review.md          # 审查清单 8 问
-│   └── verification.md    # 测试记录与验收标准映射
+│   ├── verification.md    # 测试记录与验收标准映射
+│   ├── 个人账本-实践报告-赵行健-2026303147.docx
+│   └── 个人账本-实践报告-赵行健-2026303147.pdf
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
 ├── requirements.txt
+├── 1-运行测试.bat
+├── 2-启动个人账本.bat
 └── README.md
 ```
 
